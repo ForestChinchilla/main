@@ -18,7 +18,56 @@
  */
 import Foundation
 
+// MARK: - Код из MR
 
+class User {
+    var name: String
+    var isPremium: Bool
+
+    init(name: String, isPremium: Bool) {
+        self.name = name
+        self.isPremium = isPremium
+    }
+}
+
+class DiscountCalculator {
+    func discount(for user: User, amount: Decimal) -> Decimal {
+        user.isPremium ? amount * 10 / 100 : 0
+    }
+}
+
+class PremiumDiscountCalculator: DiscountCalculator {
+    override func discount(for user: User, amount: Decimal) -> Decimal {
+        amount * 15 / 100
+    }
+}
+
+class ProfileScreen {
+    var user: User
+
+    init(user: User) {
+        self.user = user
+    }
+
+    func previewNameChange(_ newName: String) -> String {
+        let draft = user
+        draft.name = newName
+        return "Будет: \(draft.name)"
+    }
+}
+
+class OrderSummaryScreen {
+    let user: User
+    let calculator = PremiumDiscountCalculator()
+
+    init(user: User) {
+        self.user = user
+    }
+
+    func totalText(amount: Decimal) -> String {
+        "Итого: \(amount - calculator.discount(for: user, amount: amount))"
+    }
+}
 
 // MARK: - Проверки
 
