@@ -56,8 +56,8 @@ final class CartBadgeViewModel {
 
     init() {
         Self.aliveInstances += 1
-        token = EventBus.shared.subscribe { event in
-            guard event == "cart_changed" else { return }
+        token = EventBus.shared.subscribe { [weak self] event in
+            guard let self, event == "cart_changed" else { return }
             self.count += 1
             print("badge: \(self.count)")
         }
